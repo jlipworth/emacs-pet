@@ -53,7 +53,6 @@
     (expect (local-variable-p 'lsp-jedi-executable-command) :not :to-be-truthy)
     (expect (local-variable-p 'lsp-pyls-plugins-jedi-environment) :not :to-be-truthy)
     (expect (local-variable-p 'lsp-pylsp-plugins-jedi-environment) :not :to-be-truthy)
-    (expect (local-variable-p 'lsp-pyright-langserver-command) :not :to-be-truthy)
     (expect (local-variable-p 'lsp-pyright-venv-path) :not :to-be-truthy)
     (expect (local-variable-p 'lsp-pyright-python-executable-cmd) :not :to-be-truthy)
     (expect (local-variable-p 'lsp-ruff-server-command) :not :to-be-truthy)
@@ -70,7 +69,16 @@
     (expect (local-variable-p 'py-autopep8-command) :not :to-be-truthy)
     (expect (local-variable-p 'format-all--executable-table) :not :to-be-truthy)
     (expect (local-variable-p 'apheleia-formatters) :not :to-be-truthy)
-    (expect (local-variable-p 'pytest-global-name) :not :to-be-truthy)))
+    (expect (local-variable-p 'pytest-global-name) :not :to-be-truthy))
+
+  (it "should preserve `lsp-pyright-langserver-command'"
+    (with-temp-buffer
+      (setq-local lsp-pyright-langserver-command "basedpyright")
+      (pet-buffer-local-vars-setup)
+      (expect lsp-pyright-langserver-command :to-equal "basedpyright")
+      (pet-buffer-local-vars-teardown)
+      (expect lsp-pyright-langserver-command :to-equal "basedpyright")
+      (expect (local-variable-p 'lsp-pyright-langserver-command) :to-be-truthy))))
 
 
 ;; Local Variables:
